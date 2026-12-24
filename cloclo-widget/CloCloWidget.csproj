@@ -44,7 +44,7 @@
          copied as five explicit files into gpu\ below. It is loaded instead
          of the CPU set only when a dedicated GPU is found (see
          LocalAudioTranscriber.EnsureNativeRuntimeLoaded). -->
-    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.6" GeneratePathProperty="true" ExcludeAssets="build" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
