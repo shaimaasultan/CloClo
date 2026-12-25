@@ -36,15 +36,15 @@
     <PackageReference Include="NAudio.Wasapi" Version="3.4.0" />
     <PackageReference Include="QRCoder" Version="1.10.0" />
     <PackageReference Include="System.Management" Version="11.0.1" />
-    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.6" />
     <!-- The CPU runtime is copied as four explicit win-x64 files below. Its
          default build target copies other architectures into subdirectories. -->
-    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.6" GeneratePathProperty="true" ExcludeAssets="build" />
     <!-- The Vulkan runtime is a complete second set with the same file names,
          copied as five explicit files into gpu\ below. It is loaded instead
          of the CPU set only when a dedicated GPU is found (see
          LocalAudioTranscriber.EnsureNativeRuntimeLoaded). -->
-    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.6" GeneratePathProperty="true" ExcludeAssets="build" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
@@ -113,16 +113,16 @@
 
   <Target Name="PrepareWhisperRuntime" Condition="'$(RuntimeIdentifier)' == 'win-x64'">
     <ItemGroup>
-      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-base-whisper.dll" ExpectedHash="E6C362421B6D5A5C1B52341F88D3D72764DE29F05141748CC3FAAD2F6348063F" />
-      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-cpu-whisper.dll" ExpectedHash="480A23AFC6DEEA301C5CDA66CF462FA2F2EB7FF9BCA63B8F4F933A0E8DC5D4DD" />
-      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-whisper.dll" ExpectedHash="2E0AC238C2BC178A5C1F09B3BDE2421904B191BCE1CC1C13DC64309CA3B9CB36" />
-      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\whisper.dll" ExpectedHash="07EC2FAC4946005BA7380F2C2E9CCFA3AD23007592D074AA698ED5DF6BFB4938" />
+      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-base-whisper.dll" ExpectedHash="B98E1F869D020146A5135265133E82CFCF12C651E414349A72B95496CB3A1E78" />
+      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-cpu-whisper.dll" ExpectedHash="ED7D9DB2D2759BAF364E7727D29B0900786665F7EB2F290DFB4BC85FA2944616" />
+      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\ggml-whisper.dll" ExpectedHash="036C54A30F328AE56E8101D407E505616E4F4EDEB27B908601BD04F8A28D6A99" />
+      <_WhisperSource Include="$(PkgWhisper_net_Runtime)\build\win-x64\whisper.dll" ExpectedHash="0058BC8ADAEDFE007AB91BC9900AB62630B5C3B6ED278331EE80E02396A2B388" />
     </ItemGroup>
     <GetFileHash Files="@(_WhisperSource)" Algorithm="SHA256">
       <Output TaskParameter="Items" ItemName="_WhisperSourceHash" />
     </GetFileHash>
     <Error Condition="'%(_WhisperSourceHash.FileHash)' != '%(_WhisperSourceHash.ExpectedHash)'"
-           Text="Whisper CPU runtime differs from the pinned 1.9.1 package: %(_WhisperSourceHash.Identity)" />
+           Text="Whisper CPU runtime differs from the pinned 1.9.6 package: %(_WhisperSourceHash.Identity)" />
     <PropertyGroup><_WhisperOut>$(IntermediateOutputPath)whisper-runtime\</_WhisperOut></PropertyGroup>
     <RemoveDir Directories="$(_WhisperOut)" />
     <MakeDir Directories="$(_WhisperOut)" />
@@ -131,17 +131,17 @@
       <_WhisperCopy Include="$(_WhisperOut)ggml-base-whisper.dll;$(_WhisperOut)ggml-cpu-whisper.dll;$(_WhisperOut)ggml-whisper.dll;$(_WhisperOut)whisper.dll" />
     </ItemGroup>
     <ItemGroup>
-      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-base-whisper.dll" ExpectedHash="0FAFF6AB28A1E10DFC7319DC92608259D1F68AACB897B8DBFF60323DCE46BCB8" />
-      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-cpu-whisper.dll" ExpectedHash="98120D5EBB99BEB37A319D9DE624FFDB61BFE528A9829F9A6A1A55AF3DAB06C5" />
-      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-vulkan-whisper.dll" ExpectedHash="E325725C18B88BED00443A2CA4AC3D6FDB7587FB055B52C623DF3B04E87FB039" />
-      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-whisper.dll" ExpectedHash="4566056B3A710FFDF89C7627AA3AB7A73FB0F78374E14F13198628DCBF27CC2D" />
-      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\whisper.dll" ExpectedHash="56FE7C2E626FC0C981E87638D3E8C8BEC39DE8877636AC885929212B81DDB9ED" />
+      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-base-whisper.dll" ExpectedHash="C93203D665CC1DFF6D8A30887780F714DBAD488DFF35E77BB69D7580C6507BC3" />
+      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-cpu-whisper.dll" ExpectedHash="06FC010EA462F92024DC15E60D83566BE7B9349033009D26E0B5764934DF25B6" />
+      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-vulkan-whisper.dll" ExpectedHash="C580E2310B6BD5B5E76B07830ABF2347014CDA6008F6D51EE74CA20119955239" />
+      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\ggml-whisper.dll" ExpectedHash="33BA7C112CC450DCC8A10678BC155F8ACC8988938522C43986EF27F20FDAD34E" />
+      <_WhisperGpuSource Include="$(PkgWhisper_net_Runtime_Vulkan)\build\win-x64\whisper.dll" ExpectedHash="8292F1E4134E2983D341D3D4A5CC666807793BC8E1136EEE0756FFD23AC54006" />
     </ItemGroup>
     <GetFileHash Files="@(_WhisperGpuSource)" Algorithm="SHA256">
       <Output TaskParameter="Items" ItemName="_WhisperGpuSourceHash" />
     </GetFileHash>
     <Error Condition="'%(_WhisperGpuSourceHash.FileHash)' != '%(_WhisperGpuSourceHash.ExpectedHash)'"
-           Text="Whisper Vulkan runtime differs from the pinned 1.9.1 package: %(_WhisperGpuSourceHash.Identity)" />
+           Text="Whisper Vulkan runtime differs from the pinned 1.9.6 package: %(_WhisperGpuSourceHash.Identity)" />
     <MakeDir Directories="$(_WhisperOut)gpu\" />
     <Copy SourceFiles="@(_WhisperGpuSource)" DestinationFolder="$(_WhisperOut)gpu\" />
     <ItemGroup>
