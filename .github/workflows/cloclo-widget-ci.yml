@@ -72,7 +72,7 @@ jobs:
       - name: Restore with NuGet vulnerability audit
         run: |
           $ErrorActionPreference = 'Stop'
-          $audit = @('-p:NuGetAudit=true', '-p:NuGetAuditLevel=low', '-p:WarningsAsErrors=NU1901;NU1902;NU1903;NU1904')
+          $audit = @('-p:NuGetAudit=true', '-p:NuGetAuditLevel=low', '-p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904')
           function Invoke-Dotnet([string[]]$Arguments) {
             & dotnet @Arguments
             if ($LASTEXITCODE -ne 0) { throw "dotnet $($Arguments[0]) failed with exit code $LASTEXITCODE." }
@@ -84,7 +84,7 @@ jobs:
       - name: Publish app and build installer
         run: |
           $ErrorActionPreference = 'Stop'
-          $audit = @('-p:NuGetAudit=true', '-p:NuGetAuditLevel=low', '-p:WarningsAsErrors=NU1901;NU1902;NU1903;NU1904')
+          $audit = @('-p:NuGetAudit=true', '-p:NuGetAuditLevel=low', '-p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904')
           function Invoke-Dotnet([string[]]$Arguments) {
             & dotnet @Arguments
             if ($LASTEXITCODE -ne 0) { throw "dotnet $($Arguments[0]) failed with exit code $LASTEXITCODE." }
