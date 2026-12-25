@@ -35,6 +35,35 @@ jobs:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Both speech models are cached so that ordinary runs don't download
+      # them again. The build checks each one's pinned SHA-256 either way.
+      - name: Read model versions
+        id: models
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = [regex]::Match((Get-Content -Raw 'Assets\Models\ggml-base.bin'), 'oid sha256:([0-9a-f]{64})')
+          $arabic = [regex]::Match((Get-Content -Raw 'CloCloWidget.csproj'), '<ArabicWhisperModelSha256>([0-9A-Fa-f]{64})<')
+          if (-not $base.Success -or -not $arabic.Success) { throw 'Could not read the pinned model hashes.' }
+          "base=$($base.Groups[1].Value)" >> $env:GITHUB_OUTPUT
+          "arabic=$($arabic.Groups[1].Value)" >> $env:GITHUB_OUTPUT
+
+      - name: Cache base speech model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs
+          key: whisper-base-${{ steps.models.outputs.base }}
+
+      - name: Cache Arabic speech model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: cloclo-widget/obj/whisper-models
+          key: whisper-arabic-${{ steps.models.outputs.arabic }}
+
+      - name: Fetch base speech model
+        run: |
+          git lfs pull --include 'cloclo-widget/Assets/Models/ggml-base.bin'
+          if ($LASTEXITCODE -ne 0) { throw "git lfs pull failed with exit code $LASTEXITCODE." }
+
       - name: Install .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
