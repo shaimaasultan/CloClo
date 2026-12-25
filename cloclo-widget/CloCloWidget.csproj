@@ -36,15 +36,15 @@
     <PackageReference Include="NAudio.Wasapi" Version="3.4.0" />
     <PackageReference Include="QRCoder" Version="1.10.0" />
     <PackageReference Include="System.Management" Version="11.0.1" />
-    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.6" />
     <!-- The CPU runtime is copied as four explicit win-x64 files below. Its
          default build target copies other architectures into subdirectories. -->
-    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.6" GeneratePathProperty="true" ExcludeAssets="build" />
     <!-- The Vulkan runtime is a complete second set with the same file names,
          copied as five explicit files into gpu\ below. It is loaded instead
          of the CPU set only when a dedicated GPU is found (see
          LocalAudioTranscriber.EnsureNativeRuntimeLoaded). -->
-    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.6" GeneratePathProperty="true" ExcludeAssets="build" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
