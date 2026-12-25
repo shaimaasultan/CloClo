@@ -4,6 +4,19 @@ updates:
     directory: "/cloclo-widget"
     schedule:
       interval: weekly
+    groups:
+      # Whisper.net and its native runtimes must stay on one version. These
+      # PRs fail the build until the DLL hashes pinned in CloCloWidget.csproj
+      # are reviewed and updated by hand; that is intended.
+      whisper:
+        patterns:
+          - "Whisper.net*"
+      # One PR for the rest: separate ones edit neighbouring lines and conflict.
+      app-packages:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "Whisper.net*"
   - package-ecosystem: nuget
     directory: "/cloclo-widget/installer"
     schedule:
